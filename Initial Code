@@ -1,0 +1,55 @@
+package automationExam;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class EcormmerceWebsite {
+
+	public static void main(String[] args) throws InterruptedException {
+		System.setProperty("Webdriver.chrome.driver", "C:\\Drivers\\chromedriver.exe");
+		WebDriver driver=new ChromeDriver();
+		driver.get("https://automationexercise.com/login");
+		WebElement Email=driver.findElement(By.name("email"));
+		Email.sendKeys("manojkumar@applogiq.org");
+		WebElement Password=driver.findElement(By.name("password"));
+		Password.sendKeys("Dannyjr732003"+Keys.ENTER);
+		WebElement ProductButton=driver.findElement(By.xpath("//*[@id=\'header\']/div/div/div/div[2]/div/ul/li[2]/a"));
+		ProductButton.click();    
+		WebElement ProductButtond=driver.findElement(By.xpath("/html/body/section[2]/div/div/div[2]/div/div[2]/div/div[2]/ul/li/a"));
+		Actions action=new Actions(driver);
+		action.sendKeys(Keys.DOWN).perform();
+		ProductButtond.click();
+		WebElement cartbutton=driver.findElement(By.xpath("/html/body/section/div/div/div[2]/div[2]/div[2]/div/span/button"));
+		cartbutton.click();
+		Thread.sleep(3000);
+		WebElement cartButttons=driver.findElement(By.xpath("//*[@id=\'cartModal\']/div/div/div[2]/p[2]/a/u"));
+		cartButttons.click();
+		Thread.sleep(1000);
+		WebElement checkOutButton=driver.findElement(By.xpath("//*[@id=\'do_action\']/div[1]/div/div/a "));
+		checkOutButton.click();
+		action.sendKeys(Keys.DOWN).perform();
+		action.sendKeys(Keys.DOWN).perform();
+		action.sendKeys(Keys.DOWN).perform();
+		WebElement placeOrderButton=driver.findElement(By.xpath("//*[@id=\'cart_items\']/div/div[7]/a "));
+		placeOrderButton.click();
+		action.sendKeys(Keys.DOWN).perform();
+		WebElement NameCard=driver.findElement(By.xpath("//*[@id=\'payment-form\']/div[1]/div/input"));
+		NameCard.sendKeys("Daniel");
+		WebElement CardNumber=driver.findElement(By.xpath("//*[@id=\'payment-form\']/div[2]/div/input"));
+		CardNumber.sendKeys("866778097");
+		WebElement CvNumber=driver.findElement(By.xpath( "//*[@id=\'payment-form\']/div[3]/div[1]/input"));
+		CvNumber.sendKeys("123");
+		WebElement expMonth=driver.findElement( By.xpath("//*[@id=\"payment-form\"]/div[3]/div[2]/input"));
+		expMonth.sendKeys("12");
+		WebElement Year=driver.findElement(By.xpath("//*[@id=\'payment-form\']/div[3]/div[3]/input"));
+		Year.sendKeys("2004");
+		WebElement submitButton=driver.findElement(By.xpath(" //*[@id=\'submit\']"));
+		submitButton.click();  
+		WebElement Output=driver.findElement(By.xpath(" //*[@id=\'form\']/div/div/div/p"));
+		String Output1=Output.getText();
+		System.out.println(Output1);
+	}
+}
